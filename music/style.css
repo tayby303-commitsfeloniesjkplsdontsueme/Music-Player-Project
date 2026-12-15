@@ -15,9 +15,6 @@ body,
 
     --h1: 7.5rem;
 }
-h1{
-    background-color: var(--primary);
-}
 .light{
     background-color: var(--blue);
 }
