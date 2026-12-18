@@ -1,16 +1,73 @@
 import "./music.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
-document.querySelector("button").addEventListener("click", function () {
-  let song = document.querySelector("audio");
-  song.play();
-});
 
 let song = document.querySelector("audio");
 document.querySelector("form").addEventListener("submit", function (event) {
   event.preventDefault();
   //prevent default stops page reload on submit
-  let audioFile = document.querySelector("#name");
-  let audioLink = URL.createObjectURL(audioFile.files[0]);
-  console.log(audioLink);
-  song.src = audioLink;
+  let audioFile = document.querySelector("#file");
+  /* let audioLink = URL.createObjectURL(audioFile.files[0]); */
+  console.log(audioFile);
+  song.src = audioFile;
 });
+
+class Playlist{
+    constructor()
+    {
+        this.content={};
+    }
+    add(file,name)
+    {
+        if (this.content[item.name])
+        {
+            console.log("ERROR: Preexisting Song")
+        }
+        else
+        {
+            this.content[item.name]=item;
+            this.content[item.name]["qty"]=1;
+            this.content[item.name]["total"]=this.content[item.name]["price"];
+            this.content[item.name]["stock"]--;
+            this.amount++;
+            this.total+=this.content[item.name]["price"];
+            cject(item);
+        }
+    }
+    sbt(item)
+    {
+        if (this.content[item.name])
+        {
+            this.content[item.name]["qty"]--;
+            this.content[item.name]["total"]-=this.content[item.name]["price"];
+            this.content[item.name]["stock"]++;
+            this.content["amount"]--;
+            this.content["total"]-=this.content[item.name]["price"];
+        }
+        else
+        {
+            console.log("ERROR: Item not found!")
+        }
+    }
+    show()
+    {
+        const sum = (key) =>
+        Object.values(this.content).reduce((all, item) =>
+            typeof item[key] === "number" ? all + item[key] : all, 0);
+        const amount = sum("qty");
+        const total = sum("total");
+        console.log("Cart: ",this.content)
+    }
+}
+
+
+function swap() {
+  if (document.querySelector("body").classList.contains("dark")) {
+    document.querySelector("body").classList.remove("dark");
+    document.querySelector("body").classList.add("light");
+  } else {
+    document.querySelector("body").classList.remove("light");
+    document.querySelector("body").classList.add("dark");
+  }
+}
+
+document.getElementById("#color").addEventListener("click", swap);

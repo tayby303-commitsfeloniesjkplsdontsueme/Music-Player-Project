@@ -1,0 +1,6 @@
+Step 1. Make an array of all the music that has been added
+Step 2. Make sure the button adds the files to that array
+Step 3. make a dictionary for each song in the array for the file and name
+Step 4. create a like button that increases the like counter in each dict
+
+Step idk. make ts pretty
