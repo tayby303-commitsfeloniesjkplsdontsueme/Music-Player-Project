@@ -30,3 +30,6 @@ h1 {
 .card-header {
   font-size: var(--h1);
 }
+.fa-thumbs-up{
+  width: 20rem;
+}
