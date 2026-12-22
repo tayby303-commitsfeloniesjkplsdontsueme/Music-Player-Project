@@ -1,4 +1,4 @@
-import "./myzyk/music.css";
+import "./music.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 
 class Playlist{
